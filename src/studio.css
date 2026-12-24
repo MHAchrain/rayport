@@ -311,17 +311,53 @@ section[id] { scroll-margin-top: 12px; }
 .certificate-image-viewport img { display: block; width: 100%; max-height: 70dvh; object-fit: contain; }
 .certificate-image-viewport.is-zoomed img { width: 175%; max-width: none; max-height: none; }
 .certificate-dialog > p { margin-top: 12px; color: #c5b8b8; font-size: 14px; }
-.journey-layout { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.journey-list { border-left: 1px solid #d6000070; padding-left: 26px; }
-.journey-list li { position: relative; padding: 0 0 28px; }
-.journey-list li::before { content: ''; position: absolute; left: -31px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #ff4545; }
-.journey-year { color: #ff7777; font-size: 13px; }
-.journey-list h3 { margin: 8px 0; }
+.journey-layout { display: block; }
+.journey-intro { max-width: 900px; margin-bottom: clamp(32px, 5vw, 72px); }
+.journey-intro .scroll-reveal { margin: 0; }
+.journey-intro .scroll-reveal-text { font: inherit; letter-spacing: inherit; }
+.journey-list { border-left: 1px solid #d6000070; }
+.journey-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  padding: 24px 0 32px 28px;
+}
+.journey-list li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 30px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff4545;
+}
+.journey-year { color: #ff7777; font-size: 14px; line-height: 1.5; }
+.journey-list h3 { margin: 0 0 10px; }
+.journey-copy p { max-width: 760px; line-height: 1.7; }
 .contact-section { background: radial-gradient(ellipse at 85% 100%, #69000060, transparent 55%), #080808; }
 .contact-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
-.contact-layout p:not(.section-kicker) { color: #aaa; margin: 14px 0 20px; }
-.contact-links a { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #ffffff25; }
-.contact-links a:hover { color: #ff7777; }
+.contact-intro > p:not(.section-kicker) { color: #aaa; margin: 18px 0 24px; max-width: 540px; }
+.contact-links { border-top: 1px solid #ffffff25; }
+.contact-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ffffff25;
+  transition: border-color .2s ease, color .2s ease;
+}
+.contact-social { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.contact-social > svg { flex: none; color: #ff7777; }
+.contact-social small { display: block; color: #a3a3a3; font-size: 12px; overflow-wrap: anywhere; }
+.contact-links a > svg { flex: none; }
+@media (hover: hover) {
+  .contact-links a:hover { color: #ff7777; border-color: #ff4545; }
+}
+.contact-links a:focus-visible { outline: 2px solid #ff4545; outline-offset: 3px; }
 .studio-footer { padding: 36px clamp(20px, 4vw, 48px); border-top: 1px solid #ffffff20; background: #080808; color: #aaa; }
 .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; }
 .footer-top nav, .footer-socials { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -337,11 +373,14 @@ section[id] { scroll-margin-top: 12px; }
     gap: 24px;
   }
   .about-section { background: radial-gradient(ellipse 80% 260px at 50% 260px, #46000060, transparent 75%), #080808; }
+  .contact-section { background: radial-gradient(ellipse at 50% 100%, #69000060, transparent 60%), #080808; }
   .lanyard-stage { height: clamp(360px, 105vw, 520px); overflow: hidden; }
   .skill-row { grid-template-columns: 32px minmax(0, 1fr); gap: 8px 12px; }
   .skill-row > div { grid-column: 2; }
   .catalog-entry:nth-child(even) .catalog-image { order: 0; }
   .project-catalog { gap: 24px; }
+  .journey-list li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 0 24px 20px; }
+  .journey-list li::before { top: 26px; }
   .certificate-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .section-heading { align-items: start; flex-direction: column; }
 }

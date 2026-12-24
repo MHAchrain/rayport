@@ -95,4 +95,10 @@ Periksa lebar 360, 768, dan 1440 px. Pastikan judul panjang membungkus, gambar t
 - Desktop memakai gambar dan teks bergantian, dengan Spotlight halus dan border merah saat hover.
 - Mobile menampilkan gambar 16:10 di atas teks, dengan jarak kartu 24px. Spotlight dinonaktifkan pada layar sentuh dan mode reduced motion.
 - Teknologi dan metode ditampilkan sebagai label kecil yang membungkus sesuai lebar kartu. Tautan proyek memiliki tinggi target minimal 44px.
+
+## Layout Journey
+
+- Heading berada di atas timeline dan memakai Scroll Reveal dengan efek rise sekali saat masuk viewport.
+- Desktop menempatkan tahun di kiri serta judul dan deskripsi di kanan. Mobile menumpuk tahun, judul, dan deskripsi di sepanjang garis merah.
+- Mode reduced motion menampilkan heading statis.
 - Mobile memakai tap tanpa efek tilt. Mode reduced motion memakai kartu tanpa animasi.
