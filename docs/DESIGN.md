@@ -89,4 +89,10 @@ Periksa lebar 360, 768, dan 1440 px. Pastikan judul panjang membungkus, gambar t
 - Tekan kartu untuk membalik dan membaca judul serta deskripsi. Tombol pembesar membuka gambar besar dalam dialog.
 - Preview gambar memakai opacity 80%.
 - Grid memakai tiga kolom di desktop, dua di tablet, dan satu di mobile. Border kartu berubah merah saat hover.
+
+## Layout Proyek
+
+- Desktop memakai gambar dan teks bergantian, dengan Spotlight halus dan border merah saat hover.
+- Mobile menampilkan gambar 16:10 di atas teks, dengan jarak kartu 24px. Spotlight dinonaktifkan pada layar sentuh dan mode reduced motion.
+- Teknologi dan metode ditampilkan sebagai label kecil yang membungkus sesuai lebar kartu. Tautan proyek memiliki tinggi target minimal 44px.
 - Mobile memakai tap tanpa efek tilt. Mode reduced motion memakai kartu tanpa animasi.

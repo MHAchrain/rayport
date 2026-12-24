@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { navLinks, profile, socials } from '../data/data'
 import TextPressure from '../components/react-bits/TextPressure/TextPressure'
 import { useMediaQuery, useReducedMotion } from '../components/useMediaQuery'

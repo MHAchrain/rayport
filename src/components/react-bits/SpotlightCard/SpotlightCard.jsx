@@ -62,6 +62,7 @@ const SpotlightCard = ({
   flare = true,
   grain = 0,
   theme = 'dark',
+  disabled = false,
   ...rest
 }) => {
   const rootRef = useRef(null);
@@ -93,6 +94,7 @@ const SpotlightCard = ({
   });
 
   useEffect(() => {
+    if (disabled) return undefined;
     const root = rootRef.current;
     const light = lightRef.current;
     const noise = grainRef.current;
@@ -260,9 +262,12 @@ const SpotlightCard = ({
       root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('focusin', onFocusIn);
       root.removeEventListener('focusout', onFocusOut);
+      light.style.opacity = '0';
+      edge.style.opacity = '0';
+      noise.style.opacity = '0';
       wakeRef.current = null;
     };
-  }, []);
+  }, [disabled]);
 
   return (
     <div
