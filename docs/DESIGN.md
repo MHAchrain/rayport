@@ -101,4 +101,10 @@ Periksa lebar 360, 768, dan 1440 px. Pastikan judul panjang membungkus, gambar t
 - Heading berada di atas timeline dan memakai Scroll Reveal dengan efek rise sekali saat masuk viewport.
 - Desktop menempatkan tahun di kiri serta judul dan deskripsi di kanan. Mobile menumpuk tahun, judul, dan deskripsi di sepanjang garis merah.
 - Mode reduced motion menampilkan heading statis.
+
+## Layout Contact
+
+- Heading memakai Shiny Text sekali saat masuk viewport. Mode reduced motion menampilkan teks statis.
+- CTA email berada bersama heading dan deskripsi. Daftar sosial menampilkan ikon, nama, handle, dan panah eksternal.
+- Mobile menumpuk intro dan daftar sosial. Glow merah tetap statis, dengan border merah pada tautan saat hover.
 - Mobile memakai tap tanpa efek tilt. Mode reduced motion memakai kartu tanpa animasi.

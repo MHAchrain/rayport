@@ -12,7 +12,7 @@ export default function Contact() {
       <div className="studio-wrap contact-layout">
         <div className="contact-intro">
           <p className="section-kicker">07 / Kontak</p>
-          <h2 className="section-title">{reduced ? 'Mari diskusi proyek' :
+          <h2 className="section-title">{reduced ? 'Mari diskusi' :
             <ShinyText color="#f2efe9" shineColor="#ff8a8a" trigger="view" speed={1.5}>Mari diskusi</ShinyText>}</h2>
           <p>Terbuka untuk diskusi proyek frontend dan UI/UX.</p>
           <Button variant="primary" href={`mailto:${profile.email}`}>
