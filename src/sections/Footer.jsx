@@ -23,7 +23,6 @@ export default function Footer() {
               textColor="#d8d3cb" pressureColor="#ff4545" italic={false} weight width
               clickRipple={false} minFontSize={24} />}
         </div>
-        <a className="footer-top-link" href="#home">Kembali ke atas <ArrowUpRight size={16} /></a>
       </div>
     </footer>
   )

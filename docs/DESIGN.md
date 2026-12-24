@@ -82,3 +82,11 @@ Periksa lebar 360, 768, dan 1440 px. Pastikan judul panjang membungkus, gambar t
 - Desktop menempatkan Lanyard di kiri, dengan heading, deskripsi, dan poin kemampuan di kanan.
 - Mobile menampilkan heading dan deskripsi terlebih dahulu, diikuti Lanyard dan daftar kemampuan.
 - Lanyard berayun pelan saat idle dan berhenti diberi dorongan saat di-drag. Garis daftar kemampuan berubah merah saat hover.
+
+## Layout Sertifikat
+
+- Setiap kartu memakai Tilted Card dengan kategori dan tombol ikon pembesar pada baris di luar gambar.
+- Tekan kartu untuk membalik dan membaca judul serta deskripsi. Tombol pembesar membuka gambar besar dalam dialog.
+- Preview gambar memakai opacity 80%.
+- Grid memakai tiga kolom di desktop, dua di tablet, dan satu di mobile. Border kartu berubah merah saat hover.
+- Mobile memakai tap tanpa efek tilt. Mode reduced motion memakai kartu tanpa animasi.
