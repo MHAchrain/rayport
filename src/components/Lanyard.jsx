@@ -33,7 +33,8 @@ export default function Lanyard({
   backImage = null,
   imageFit = 'cover',
   lanyardImage = null,
-  lanyardWidth = 1
+  lanyardWidth = 1,
+  idleSwing = false
 }) {
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768);
 
@@ -44,7 +45,7 @@ export default function Lanyard({
   }, []);
 
   return (
-    <div className="relative z-0 h-full min-h-0 w-full flex justify-center items-center transform scale-100 origin-center">
+    <div className="lanyard-scene relative z-0 h-full min-h-0 w-full flex justify-center items-center">
       <Canvas
         camera={{ position: position, fov: fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
@@ -60,6 +61,7 @@ export default function Lanyard({
             imageFit={imageFit}
             lanyardImage={lanyardImage}
             lanyardWidth={lanyardWidth}
+            idleSwing={idleSwing}
           />
         </Physics>
         <Environment blur={0.75}>
@@ -105,7 +107,8 @@ function Band({
   backImage = null,
   imageFit = 'cover',
   lanyardImage = null,
-  lanyardWidth = 1
+  lanyardWidth = 1,
+  idleSwing = false
 }) {
   const band = useRef(),
     fixed = useRef(),
@@ -183,6 +186,7 @@ function Band({
   });
   const [dragged, drag] = useState(false);
   const [hovered, hover] = useState(false);
+  const swingStrength = useRef(0);
   const lanyardMap = useMemo(() => {
     const clonedTexture = texture.clone();
     clonedTexture.wrapS = THREE.RepeatWrapping;
@@ -206,7 +210,31 @@ function Band({
     }
   }, [hovered, dragged]);
 
+  useEffect(() => {
+    if (!dragged) return;
+    const finishDrag = () => { drag(false); hover(false); };
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    window.addEventListener('blur', finishDrag);
+    return () => {
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+      window.removeEventListener('blur', finishDrag);
+    };
+  }, [dragged]);
+
   useFrame((state, delta) => {
+    const step = Math.min(delta, 1 / 30);
+    const targetStrength = idleSwing && !dragged && !hovered ? 1 : 0;
+    swingStrength.current = THREE.MathUtils.damp(swingStrength.current, targetStrength, 3, step);
+    if (idleSwing && !dragged && card.current && swingStrength.current > 0.01) {
+      const acceleration = 1.4 * Math.sin(state.clock.elapsedTime * 1.4);
+      card.current.applyImpulse({
+        x: card.current.mass() * acceleration * step * swingStrength.current,
+        y: 0,
+        z: 0
+      }, true);
+    }
     if (dragged) {
       vec.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera);
       dir.copy(vec).sub(state.camera.position).normalize();
@@ -214,7 +242,7 @@ function Band({
       [card, j1, j2, j3, fixed].forEach(ref => ref.current?.wakeUp());
       card.current?.setNextKinematicTranslation({ x: vec.x - dragged.x, y: vec.y - dragged.y, z: vec.z - dragged.z });
     }
-    if (fixed.current) {
+    if (fixed.current && j1.current && j2.current && j3.current && card.current && band.current) {
       [j1, j2].forEach(ref => {
         if (!ref.current.lerped) ref.current.lerped = new THREE.Vector3().copy(ref.current.translation());
         const clampedDistance = Math.max(0.1, Math.min(1, ref.current.lerped.distanceTo(ref.current.translation())));
@@ -238,23 +266,26 @@ function Band({
     <>
       <group position={[0, 4, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
-        <RigidBody position={[0.5, 0, 0]} ref={j1} {...segmentProps}>
+        <RigidBody position={[0, -1, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1, 0, 0]} ref={j2} {...segmentProps}>
+        <RigidBody position={[0, -2, 0]} ref={j2} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1.5, 0, 0]} ref={j3} {...segmentProps}>
+        <RigidBody position={[0, -3, 0]} ref={j3} {...segmentProps}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[2, 0, 0]} ref={card} {...segmentProps} type={dragged ? 'kinematicPosition' : 'dynamic'}>
+        <RigidBody position={[0, -4.5, 0]} ref={card} {...segmentProps} type={dragged ? 'kinematicPosition' : 'dynamic'}>
           <CuboidCollider args={[0.8, 1.125, 0.01]} />
           <group
             scale={2.25}
             position={[0, -1.2, -0.05]}
-            onPointerOver={() => hover(true)}
+            onPointerOver={e => { if (e.pointerType === 'mouse') hover(true); }}
             onPointerOut={() => hover(false)}
-            onPointerUp={e => (e.target.releasePointerCapture(e.pointerId), drag(false))}
+            onPointerUp={e => {
+              if (e.target.hasPointerCapture(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
+              drag(false);
+            }}
             onPointerDown={e => (
               e.target.setPointerCapture(e.pointerId),
               drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())))
@@ -275,10 +306,11 @@ function Band({
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band}>
+      <mesh ref={band} frustumCulled={false}>
         <meshLineGeometry />
         <meshLineMaterial
           color="white"
+          side={THREE.DoubleSide}
           depthTest={false}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
           useMap

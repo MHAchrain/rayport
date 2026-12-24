@@ -1,33 +1,80 @@
-import { navLinks, profile, logos } from '../data/data'
+import { Home, FolderOpen, UserRound, Layers, Award, Route, Mail } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { navLinks } from '../data/data'
+import Dock from './react-bits/Dock/Dock'
+import { useMediaQuery } from './useMediaQuery'
+
+const icons = [Home, UserRound, Layers, Award, FolderOpen, Route, Mail]
+
+const dockColors = {
+  '--dock-panel': 'rgba(30, 15, 15, 0.88)',
+  '--dock-panel-edge': 'rgba(255, 112, 112, 0.25)',
+  '--dock-panel-highlight': 'rgba(255, 160, 160, 0.12)',
+  '--dock-panel-shadow': '0 10px 30px rgba(0, 0, 0, 0.45)',
+  '--dock-ink': '#d5c8c6',
+  '--dock-label': '#271515',
+  '--dock-label-ink': '#f2efe9',
+}
+
+function getCurrentSection() {
+  const marker = window.innerHeight * 0.35
+  let current = navLinks[0].href
+  for (const link of navLinks) {
+    const section = document.getElementById(link.href.slice(1))
+    if (section && section.getBoundingClientRect().top <= marker) current = link.href
+  }
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    current = navLinks[navLinks.length - 1].href
+  }
+  return current
+}
 
 export default function Navbar() {
-  return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-primary/20 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-352 flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:flex-nowrap lg:gap-8">
-        <a
-          className="group flex min-w-0 items-center gap-3 text-white transition-opacity hover:opacity-90"
-          href="#home"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 font-mono text-xl font-bold tracking-wider text-white shadow-inner">
-            <img src={logos.logoWhite} alt="Logo" className="h-8 w-8 object-contain" />
-          </span>
-          <span className="flex min-w-0 flex-col">
-            <strong className="truncate text-sm font-semibold tracking-wide">{profile.name}</strong>
-            <small className="hidden truncate text-xs text-neutral-400 sm:block">{profile.role}</small>
-          </span>
-        </a>
+  const [current, setCurrent] = useState('#home')
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
 
-        <div className="-mx-1 flex w-full items-center gap-2 overflow-x-auto px-1 pb-1 sm:gap-10 lg:mx-0 lg:w-auto lg:overflow-visible lg:pb-0">
-          {navLinks.map((link) => (
-            <a 
-              key={link.href} 
-              href={link.href}
-              className="group relative shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-neutral-300 transition-colors duration-300 hover:border-primary-800/60 hover:text-white sm:text-sm lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:text-neutral-400"
-            >
-              {link.label}
-              <span className="absolute -bottom-1.5 left-1/2 hidden h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary-800 shadow-[0_0_8px_#b10000] transition-all duration-300 ease-out group-hover:w-full lg:block" />
-            </a>
-          ))}
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        setCurrent(getCurrentSection())
+        frame = 0
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
+    }
+  }, [])
+
+  const items = navLinks.map((link, index) => {
+    const Icon = icons[index]
+    return {
+      label: link.label,
+      icon: <Icon size={20} strokeWidth={1.8} aria-hidden="true" />,
+      active: current === link.href,
+      fixedSize: current === link.href,
+      className: current === link.href ? 'is-current' : '',
+      onClick: () => { setCurrent(link.href); window.location.hash = link.href }
+    }
+  })
+
+  return (
+    <header className="studio-header">
+      <nav className="studio-nav" aria-label="Navigasi utama">
+        <div className="studio-dock">
+          <Dock items={items} position="top" baseItemSize={44}
+            magnification={finePointer ? 54 : 44} panelHeight={56}
+            gap={finePointer ? 7 : 2} distance={95} tiles={false}
+            bounce={false} accentColor="#ff4545" showIndicators={false}
+            style={dockColors} />
         </div>
       </nav>
     </header>

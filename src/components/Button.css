@@ -1,0 +1,31 @@
+.ui-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.ui-button--primary {
+  color: #fff;
+  background: #650000;
+  border-color: #b10000;
+  box-shadow: 0 0 18px #95010140;
+}
+.ui-button--primary:hover { background: #900000; border-color: #ff4545; box-shadow: 0 0 25px #d6000055; }
+.ui-button--secondary { color: #f2efe9; background: #ffffff0a; border-color: #ffffff30; }
+.ui-button--secondary:hover { background: #ffffff14; border-color: #ff777780; }
+.ui-button--ghost { color: #f2efe9; background: transparent; }
+.ui-button--ghost:hover { background: #ffffff0c; }
+.ui-button:active { transform: translateY(1px); }
+.ui-button:focus-visible { outline: 2px solid #ff7777; outline-offset: 4px; }
+.ui-button:disabled { opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .ui-button { transition: none; } }
