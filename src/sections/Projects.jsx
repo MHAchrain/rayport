@@ -15,7 +15,7 @@ export default function Projects() {
         <div className="project-catalog">
           {projects.map((project, index) => (
             <SpotlightCard key={project.title} className="catalog-entry" spotlightColor="#ff4545"
-              intensity={0.12} borderGlow={0.35} flare={false} disabled={disableSpotlight}>
+              intensity={0.12} borderGlow={0.35} flare={false} disabled={disableSpotlight} data-reveal="">
               <div className="catalog-image"><img src={project.image} alt={`Preview ${project.title}`} loading="lazy" /></div>
               <div className="catalog-copy">
                 <p className="row-index">{String(index + 1).padStart(2, '0')} / {project.category}</p>

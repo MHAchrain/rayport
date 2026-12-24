@@ -20,9 +20,10 @@ export default function Contact() {
           </Button>
         </div>
         <nav className="contact-links" aria-label="Media sosial">
-          {socials.filter(social => social.label !== 'Email').map(social => {
+          {socials.filter(social => social.label !== 'Email').map((social, index) => {
             const Icon = getSocialIcon(social.icon)
-            return <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+            return <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer"
+              data-reveal style={{ '--reveal-order': index }}>
               <span className="contact-social">
                 {Icon && <Icon size={20} aria-hidden="true" />}
                 <span>{social.label}<small>{social.handle}</small></span>

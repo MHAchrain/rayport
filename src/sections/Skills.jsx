@@ -20,7 +20,8 @@ export default function Skills() {
         <p className="section-kicker">02 / Keterampilan</p>
         <h2 className="section-title">Kemampuan & alat kerja</h2>
         <div className="skill-rows">
-          {skillGroups.map((group, index) => <article key={group.title} className="skill-row">
+          {skillGroups.map((group, index) => <article key={group.title} className="skill-row"
+            data-reveal style={{ '--reveal-order': index % 3 }}>
             <span className="row-index">0{index + 1}</span>
             <h3>{group.title}</h3>
             <div><p>{group.description}</p><p className="skill-terms">{group.items.join(' / ')}</p></div>

@@ -17,7 +17,7 @@ export default function Journey() {
               </ScrollReveal>}
         </div>
         <ol className="journey-list">
-          {experiences.map(item => <li key={item.year}>
+          {experiences.map((item, index) => <li key={item.year} data-reveal style={{ '--reveal-order': index }}>
             <span className="journey-year">{item.year}</span>
             <div className="journey-copy">
               <h3>{item.title}</h3><p>{item.description}</p>

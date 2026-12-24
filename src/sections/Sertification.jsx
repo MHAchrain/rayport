@@ -4,7 +4,7 @@ import { sertificates } from '../data/data'
 import TiltedCard from '../components/react-bits/TiltedCard/TiltedCard'
 import { useReducedMotion, useMediaQuery } from '../components/useMediaQuery'
 
-function CertificateCard({ certificate, reduced, mobile, onPreview }) {
+function CertificateCard({ certificate, reduced, mobile, onPreview, order }) {
   const [flipped, setFlipped] = useState(false)
   const back = (
     <div className="certificate-back">
@@ -13,7 +13,7 @@ function CertificateCard({ certificate, reduced, mobile, onPreview }) {
     </div>
   )
   return (
-    <article className="certificate-card">
+    <article className="certificate-card" data-reveal style={{ '--reveal-order': order }}>
       <div className="certificate-card-header">
         <span className="certificate-category">{certificate.category}</span>
         <button className="certificate-preview" type="button" onClick={onPreview}
@@ -83,9 +83,9 @@ export default function Sertification() {
         <p className="section-kicker">03 / Sertifikat</p>
         <h2 className="section-title">Arsip sertifikat</h2>
         <div className="certificate-grid">
-          {sertificates.map(certificate =>
+          {sertificates.map((certificate, index) =>
             <CertificateCard key={certificate.image} certificate={certificate}
-              reduced={reduced} mobile={mobile} onPreview={() => setSelected(certificate)} />)}
+              reduced={reduced} mobile={mobile} order={index % 3} onPreview={() => setSelected(certificate)} />)}
         </div>
       </div>
       <dialog ref={dialog} className="certificate-dialog" aria-labelledby="certificate-dialog-title"

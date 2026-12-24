@@ -108,3 +108,10 @@ Periksa lebar 360, 768, dan 1440 px. Pastikan judul panjang membungkus, gambar t
 - CTA email berada bersama heading dan deskripsi. Daftar sosial menampilkan ikon, nama, handle, dan panah eksternal.
 - Mobile menumpuk intro dan daftar sosial. Glow merah tetap statis, dengan border merah pada tautan saat hover.
 - Mobile memakai tap tanpa efek tilt. Mode reduced motion memakai kartu tanpa animasi.
+
+## Animasi saat Scroll
+
+- Heading About dan Journey memakai Scroll Reveal. Contact mempertahankan Shiny Text saat masuk viewport.
+- Poin About dan Skills, kartu sertifikat, kartu proyek beserta background, periode Journey, dan tautan Contact muncul dengan fade dan gerak naik ringan.
+- Reveal berjalan sekali, sekitar 650ms dengan jeda 110ms antaritem pada desktop. Mobile memakai gerak lebih pendek tanpa jeda.
+- Mode reduced motion menampilkan konten langsung. Fokus keyboard juga langsung menampilkan elemen yang dituju.
