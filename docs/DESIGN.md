@@ -46,7 +46,7 @@ Gunakan sans-serif tebal untuk heading, sans-serif yang mudah dibaca untuk isi, 
 | Proyek | Katalog dengan gambar dominan, nomor dan kategori | Spotlight Card |
 | Journey | Timeline dengan penanda dan tanggal | Scroll Reveal |
 | Contact | Headline dan aksi email/sosial | Shiny Text untuk aksen judul |
-| Footer | Identitas dan tautan ringkas | Text Pressure opsional |
+| Footer | Copyright dan tautan kembali ke atas | Teks statis |
 
 Nama komponen adalah kandidat. Periksa dokumentasi dan kode yang tersedia sebelum memilih implementasi. Gunakan tautan biasa untuk navigasi dan pertahankan teks yang dapat dipilih.
 
