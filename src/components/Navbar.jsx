@@ -1,5 +1,5 @@
 import { Home, FolderOpen, UserRound, Layers, Award, Route, Mail } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navLinks } from '../data/data'
 import Dock from './react-bits/Dock/Dock'
 import { useMediaQuery } from './useMediaQuery'
@@ -31,28 +31,90 @@ function getCurrentSection() {
 
 export default function Navbar() {
   const [current, setCurrent] = useState('#home')
+  const navigation = useRef(null)
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
 
   useEffect(() => {
     let frame = 0
     const update = () => {
+      if (navigation.current) return
       if (frame) return
       frame = window.requestAnimationFrame(() => {
-        setCurrent(getCurrentSection())
+        if (!navigation.current) setCurrent(getCurrentSection())
         frame = 0
       })
     }
+    const finishNavigation = () => {
+      if (!navigation.current) return
+      window.clearTimeout(navigation.current.timer)
+      navigation.current = null
+      update()
+    }
+    const interruptKey = event => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        finishNavigation()
+      }
+    }
+    const onHashChange = () => {
+      if (navigation.current && window.location.hash !== navigation.current.href) finishNavigation()
+      else update()
+    }
+    const onHistoryNavigation = () => {
+      if (navigation.current && window.location.hash === navigation.current.href) return
+      finishNavigation()
+    }
     update()
     window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('scrollend', finishNavigation)
+    window.addEventListener('wheel', finishNavigation, { passive: true })
+    window.addEventListener('touchstart', finishNavigation, { passive: true })
+    window.addEventListener('keydown', interruptKey)
+    window.addEventListener('popstate', onHistoryNavigation)
     window.addEventListener('resize', update)
-    window.addEventListener('hashchange', update)
+    window.addEventListener('hashchange', onHashChange)
     return () => {
       window.cancelAnimationFrame(frame)
+      window.clearTimeout(navigation.current?.timer)
       window.removeEventListener('scroll', update)
+      window.removeEventListener('scrollend', finishNavigation)
+      window.removeEventListener('wheel', finishNavigation)
+      window.removeEventListener('touchstart', finishNavigation)
+      window.removeEventListener('keydown', interruptKey)
+      window.removeEventListener('popstate', onHistoryNavigation)
       window.removeEventListener('resize', update)
-      window.removeEventListener('hashchange', update)
+      window.removeEventListener('hashchange', onHashChange)
     }
   }, [])
+
+  const navigateTo = href => {
+    window.clearTimeout(navigation.current?.timer)
+    const target = document.getElementById(href.slice(1))
+    if (!target) return
+    const top = target.getBoundingClientRect().top
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    const alreadyAtTarget = (top >= 0 && top <= 110) || (href === '#contact' && atBottom)
+    if (alreadyAtTarget) {
+      navigation.current = null
+      setCurrent(href)
+      if (window.location.hash !== href) window.location.assign(href)
+      return
+    }
+    navigation.current = {
+      href,
+      timer: window.setTimeout(() => {
+        navigation.current = null
+        setCurrent(getCurrentSection())
+      }, 30000)
+    }
+    setCurrent(href)
+    if (window.location.hash === href) {
+      document.getElementById(href.slice(1))?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      })
+    } else {
+      window.location.assign(href)
+    }
+  }
 
   const items = navLinks.map((link, index) => {
     const Icon = icons[index]
@@ -62,7 +124,7 @@ export default function Navbar() {
       active: current === link.href,
       fixedSize: current === link.href,
       className: current === link.href ? 'is-current' : '',
-      onClick: () => { setCurrent(link.href); window.location.hash = link.href }
+      onClick: () => navigateTo(link.href)
     }
   })
 
