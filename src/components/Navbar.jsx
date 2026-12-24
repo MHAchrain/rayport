@@ -7,12 +7,12 @@ import { useMediaQuery } from './useMediaQuery'
 const icons = [Home, UserRound, Layers, Award, FolderOpen, Route, Mail]
 
 const dockColors = {
-  '--dock-panel': 'rgba(30, 15, 15, 0.88)',
-  '--dock-panel-edge': 'rgba(255, 112, 112, 0.25)',
-  '--dock-panel-highlight': 'rgba(255, 160, 160, 0.12)',
+  '--dock-panel': 'color-mix(in srgb, var(--color-primary-100) 88%, transparent)',
+  '--dock-panel-edge': 'color-mix(in srgb, var(--color-primary-900) 25%, transparent)',
+  '--dock-panel-highlight': 'color-mix(in srgb, var(--color-primary-900) 12%, transparent)',
   '--dock-panel-shadow': '0 10px 30px rgba(0, 0, 0, 0.45)',
   '--dock-ink': '#d5c8c6',
-  '--dock-label': '#271515',
+  '--dock-label': 'color-mix(in srgb, var(--color-primary-200) 40%, #141414)',
   '--dock-label-ink': '#f2efe9',
 }
 
@@ -135,7 +135,7 @@ export default function Navbar() {
           <Dock items={items} position="top" baseItemSize={44}
             magnification={finePointer ? 54 : 44} panelHeight={56}
             gap={finePointer ? 7 : 2} distance={95} tiles={false}
-            bounce={false} accentColor="#ff4545" showIndicators={false}
+            bounce={false} accentColor="var(--color-primary-900)" showIndicators={false}
             style={dockColors} />
         </div>
       </nav>

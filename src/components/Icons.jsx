@@ -43,7 +43,7 @@ const iconColors = {
     Vue: '#42b883',
     Figma: '#f24e1e',
     Flutter: '#02569b',
-    UI: '#ff4f81',
+    UI: 'var(--color-primary-900)',
     UX: '#a78bfa',
     TW: '#38bdf8',
     PHP: '#777bb4',
@@ -55,5 +55,5 @@ export function getSocialIcon(iconName) {
 }
 
 export function getIconColor(iconName) {
-  return iconColors[iconName] || '#ff1f1f'
+    return iconColors[iconName] || 'var(--color-primary-900)'
 }

@@ -42,12 +42,13 @@ function Monogram({ pose, invalidateRef }) {
 }
 
 export default function MonogramScene({ pose, invalidateRef, fallback }) {
+  const primaryLight = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-900').trim()
   return <Canvas frameloop="demand" dpr={[1, 1.5]} camera={{ position: [0, 0, 5.8], fov: 38 }}
     gl={{ alpha: true, antialias: true }} fallback={fallback}>
     <ambientLight intensity={1.3} />
     <directionalLight position={[2, 4, 5]} intensity={3} color="#fff1df" />
     <directionalLight position={[-4, 1, 3]} intensity={2} color="#ffffff" />
-    <pointLight position={[2, -2, 2]} intensity={25} color="#ff2020" />
+    <pointLight position={[2, -2, 2]} intensity={25} color={primaryLight} />
     <Monogram pose={pose} invalidateRef={invalidateRef} />
   </Canvas>
 }

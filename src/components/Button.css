@@ -16,16 +16,16 @@
 }
 .ui-button--primary {
   color: #fff;
-  background: #650000;
-  border-color: #b10000;
-  box-shadow: 0 0 18px #95010140;
+  background: var(--color-primary-400);
+  border-color: var(--color-primary-700);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-primary-500) 25%, transparent);
 }
-.ui-button--primary:hover { background: #900000; border-color: #ff4545; box-shadow: 0 0 25px #d6000055; }
+.ui-button--primary:hover { background: var(--color-primary-600); border-color: var(--color-primary-900); box-shadow: 0 0 25px color-mix(in srgb, var(--color-primary-800) 33%, transparent); }
 .ui-button--secondary { color: #f2efe9; background: #ffffff0a; border-color: #ffffff30; }
-.ui-button--secondary:hover { background: #ffffff14; border-color: #ff777780; }
+.ui-button--secondary:hover { background: #ffffff14; border-color: color-mix(in srgb, var(--color-primary-900) 50%, transparent); }
 .ui-button--ghost { color: #f2efe9; background: transparent; }
 .ui-button--ghost:hover { background: #ffffff0c; }
 .ui-button:active { transform: translateY(1px); }
-.ui-button:focus-visible { outline: 2px solid #ff7777; outline-offset: 4px; }
+.ui-button:focus-visible { outline: 2px solid var(--color-primary-900); outline-offset: 4px; }
 .ui-button:disabled { opacity: .55; cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .ui-button { transition: none; } }

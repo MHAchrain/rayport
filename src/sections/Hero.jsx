@@ -3,16 +3,21 @@ import { profile } from '../data/data'
 import HeroMonogram from '../components/HeroMonogram'
 import Button from '../components/Button'
 import TextType from '../components/TextType'
+import Aurora from '../components/Aurora'
 import { useReducedMotion } from '../components/useMediaQuery'
 import './Hero.css'
 
 const specialties = ['Frontend Developer', 'UI/UX Designer']
+const auroraColors = ['var(--color-primary-300)', 'var(--color-primary-800)', 'var(--color-primary-500)']
 
 export default function Hero() {
   const reduced = useReducedMotion()
   return (
     <section id="home" className="portfolio-hero">
       <div className="hero-atmosphere" aria-hidden="true" />
+      {!reduced && <div className="hero-aurora" aria-hidden="true">
+        <Aurora colorStops={auroraColors} amplitude={0.75} blend={0.55} speed={0.35} />
+      </div>}
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-copy">

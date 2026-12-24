@@ -20,9 +20,11 @@ Dark Editorial × Digital Lab. Gunakan bidang gelap, judul besar, grid tipis, me
 | Surface | `#141414` | Panel dan kartu |
 | Text | `#F2EFE9` | Judul dan teks utama |
 | Muted | `#A3A3A3` | Deskripsi dan metadata |
-| Accent | `#D60000` | Garis, glow, dekorasi |
-| Accent bright | `#FF4545` | Fokus dan aksen teks pada latar gelap, setelah cek kontras |
+| Accent | `--color-primary-800` | Garis, glow, dekorasi |
+| Accent bright | `--color-primary-900` | Fokus dan aksen teks pada latar gelap |
 | Border | `rgba(255,255,255,0.12)` | Pemisah dan batas panel |
+
+Warna merah antarmuka mengikuti palette primary di `src/index.css`. Untuk glow transparan, gunakan `color-mix` dengan token tersebut.
 
 Gunakan sans-serif tebal untuk heading, sans-serif yang mudah dibaca untuk isi, dan Fira Code atau monospace untuk nomor serta label teknis. Ukuran heading dapat memakai `clamp()` agar menyesuaikan layar. Uji kontras teks dan fokus pada latar aktual.
 

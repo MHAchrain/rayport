@@ -21,7 +21,11 @@ const parseColor = value => {
   if (!paint) paint = document.createElement('canvas').getContext('2d');
   if (!paint) return null;
   paint.fillStyle = '#000000';
-  paint.fillStyle = value;
+  const variable = /^var\((--[\w-]+)\)$/.exec(String(value).trim());
+  const resolvedValue = variable
+    ? getComputedStyle(document.documentElement).getPropertyValue(variable[1]).trim()
+    : value;
+  paint.fillStyle = resolvedValue;
   const resolved = String(paint.fillStyle);
   if (resolved.startsWith('#')) {
     return [1, 3, 5].map(i => parseInt(resolved.slice(i, i + 2), 16)).concat(1);

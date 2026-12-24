@@ -14,7 +14,7 @@ export default function Projects() {
         </div>
         <div className="project-catalog">
           {projects.map((project, index) => (
-            <SpotlightCard key={project.title} className="catalog-entry" spotlightColor="#ff4545"
+            <SpotlightCard key={project.title} className="catalog-entry" spotlightColor="var(--color-primary-900)"
               intensity={0.12} borderGlow={0.35} flare={false} disabled={disableSpotlight} data-reveal="">
               <div className="catalog-image"><img src={project.image} alt={`Preview ${project.title}`} loading="lazy" /></div>
               <div className="catalog-copy">

@@ -121,11 +121,17 @@ export default function Aurora(props) {
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: true
-    });
+    let renderer;
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false
+      });
+    } catch {
+      // The CSS atmosphere remains visible when WebGL is unavailable.
+      return;
+    }
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
@@ -150,10 +156,14 @@ export default function Aurora(props) {
       delete geometry.attributes.uv;
     }
 
-    const colorStopsArray = colorStops.map(hex => {
+    const resolveColors = stops => stops.map(stop => {
+      const variable = /^var\((--[\w-]+)\)$/.exec(stop);
+      const hex = variable ? getComputedStyle(ctn).getPropertyValue(variable[1]).trim() : stop;
       const c = new Color(hex);
       return [c.r, c.g, c.b];
     });
+    const colorStopsArray = resolveColors(colorStops);
+    let previousStops = colorStops.join(',');
 
     program = new Program(gl, {
       vertex: VERT,
@@ -171,25 +181,43 @@ export default function Aurora(props) {
     ctn.appendChild(gl.canvas);
 
     let animateId = 0;
+    let running = false;
     const update = t => {
+      if (!running) return;
       animateId = requestAnimationFrame(update);
       const { time = t * 0.01, speed = 1.0 } = propsRef.current;
       program.uniforms.uTime.value = time * speed * 0.1;
       program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0;
       program.uniforms.uBlend.value = propsRef.current.blend ?? blend;
       const stops = propsRef.current.colorStops ?? colorStops;
-      program.uniforms.uColorStops.value = stops.map(hex => {
-        const c = new Color(hex);
-        return [c.r, c.g, c.b];
-      });
+      const stopsKey = stops.join(',');
+      if (stopsKey !== previousStops) {
+        program.uniforms.uColorStops.value = resolveColors(stops);
+        previousStops = stopsKey;
+      }
       renderer.render({ scene: mesh });
     };
-    animateId = requestAnimationFrame(update);
+    const start = () => {
+      if (running) return;
+      running = true;
+      animateId = requestAnimationFrame(update);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(animateId);
+    };
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+    if (observer) observer.observe(ctn);
+    else start();
 
     resize();
 
     return () => {
-      cancelAnimationFrame(animateId);
+      stop();
+      observer?.disconnect();
       window.removeEventListener('resize', resize);
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);
